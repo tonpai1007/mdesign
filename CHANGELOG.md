@@ -2,6 +2,9 @@
 
 ## 0.3.0
 
+- Rename the distribution to `mdesign`; the CLI installs as both `mdesign` and
+  the short `mdie`, and the GitHub repository becomes
+  [tonpai1007/mdesign](https://github.com/tonpai1007/mdesign).
 - Add checked-in example deliverables (`examples/`) for the armchair and stepped
   shaft demos, including STEP, STL, SCAD, SVG and HTML reports.
 - Rewrite the README to lead with a runnable demo, install steps and sample

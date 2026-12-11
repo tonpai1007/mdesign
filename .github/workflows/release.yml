@@ -5,7 +5,7 @@ name: Release
 # One-time setup (no API token is stored in this repo):
 #   1. On PyPI, add a trusted publisher for this project:
 #      owner      tonpai1007
-#      repository computational-machine-design
+#      repository mdesign
 #      workflow   release.yml
 #      environment pypi
 #   2. Create the "pypi" environment in the repository settings (optional but

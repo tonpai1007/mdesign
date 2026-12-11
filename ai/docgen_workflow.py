@@ -488,7 +488,7 @@ def build_docgen_workflow() -> Any:
     except ImportError as exc:
         raise ImportError(
             "DOCX report generation needs the optional 'docgen' extra: "
-            "pip install 'computational-machine-design[docgen]'"
+            "pip install 'mdesign[docgen]'"
         ) from exc
 
     workflow = StateGraph(DocGenState)

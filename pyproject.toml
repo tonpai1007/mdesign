@@ -3,7 +3,7 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "computational-machine-design"
+name = "mdesign"
 version = "0.3.0"
 description = "AI-driven mechanical design CLI: CAD, structural analysis and drawing generation"
 readme = "README.md"
@@ -41,9 +41,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/tonpai1007/computational-machine-design"
-Repository = "https://github.com/tonpai1007/computational-machine-design"
-Issues = "https://github.com/tonpai1007/computational-machine-design/issues"
+Homepage = "https://github.com/tonpai1007/mdesign"
+Repository = "https://github.com/tonpai1007/mdesign"
+Issues = "https://github.com/tonpai1007/mdesign/issues"
 
 [project.optional-dependencies]
 draw = ["matplotlib>=3.8.0,<4"]
@@ -67,7 +67,7 @@ dev = [
 
 [project.scripts]
 mdie = "cli:main"
-computational-machine-design = "cli:main"
+mdesign = "cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -89,7 +89,7 @@ line-length = 120
 target-version = "py311"
 exclude = [
     ".venv", "__pycache__", "Project", ".pytest_cache", "*.egg-info",
-    "computational_machine_design.egg-info",
+    "mdesign.egg-info",
     # Not shipped, not linted: local agent scratch and generated decks.
     "scratch", ".agents", ".reveal.js", "revealjs", "tmp_docx_tools_test",
 ]

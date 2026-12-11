@@ -118,7 +118,7 @@ all: design_spec.json spec_calc.json cad.models report slides
 ```powershell
 param([string]$Prompt = "Design a portable MDIE Ergonomic Armchair …")
 # 1. AI parser
-computational-machine-design prompt --text $Prompt | Out-File design_spec.json
+mdesign prompt --text $Prompt | Out-File design_spec.json
 # 2. Physics
 python -m physics.handcalc --spec design_spec.json --out spec_calc.json
 # 3. CAD

@@ -47,7 +47,7 @@ All internal calculations and models strictly use the mechanical engineering SI 
 
 ### 5. Primary Interface: CLI & Python Scripts (No Web Interface)
 - **Do NOT rely on or prioritize web browser interfaces.**
-- The primary user interface is the **`computational-machine-design` CLI** (console script from `pyproject.toml`, or `python -m cli`; `computational-machine-design.bat` wraps the module form) and direct Python library workflows.
+- The primary user interface is the **`mdesign` CLI** (also installed as the short command `mdie`; console script from `pyproject.toml`, or `python -m cli`; `mdesign.bat` wraps the module form) and direct Python library workflows.
 - Entry point is [`cli/`](file:///c:/codework/computational-machine-design/cli/): `app.py` holds argparse dispatch, `designers.py` the per-domain prompt handlers, `viewers.py` CAD viewer detection. Do not add a second root-level `cli.py`.
 - Subcommands: free-form prompt, `chair`/`bracket`, `shaft`, `convert`, `drawings`, `report`, `view`, `info`.
 - All runs must output directly to local files in `Project/<project_name>/`:

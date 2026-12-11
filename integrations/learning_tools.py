@@ -1,6 +1,6 @@
 """
 MDIE Learning Tools Integration Bridge
-Provides computational-machine-design direct access to tools from learning-tools:
+Provides mdesign direct access to tools from learning-tools:
 - Report Converter: HTML-to-Word Converter (HTMLToDocxConverter / write_docx)
 - Knowledge Consolidator: Ingest reports, chunk content, generate summaries & study notes
 - Study Guide Exporter: Markdown summaries, NotebookLM packs, and Anki decks
