@@ -362,18 +362,31 @@ def _handle_chair(prompt: str, p_lower: str, output_dir: str | None = None, para
 
     console.print(table)
 
-    # Deliverables Panel
-    deliv_text = (
-        f"[bold green]Manufactured CAD, Physics & Study Deliverables Generated in '{out_path}':[/bold green]\n"
-        f"  * [bold cyan]{step_file.name}[/bold cyan] -> ISO-10303 Multi-Body Solid Assembly (10 Named Part Bodies)\n"
-        f"  * [bold cyan]parts/[/bold cyan]      -> Discrete Part Solids ({len(part_files) // 2} parts: .step + .stl each for fabrication)\n"
-        f"  * [bold cyan]{stl_file.name}[/bold cyan]  -> Watertight Sliced 3D Print Mesh ({len(stl_file.read_bytes()) / 1024:.1f} KB)\n"
-        f"  * [bold cyan]{scad_file.name}[/bold cyan] -> Parametric OpenSCAD Assembly & Exploded View Script\n"
-        f"  * [bold cyan]{assignment_docx.name}[/bold cyan] -> Academic Word Document (.docx) (Course Grading Ready)\n"
-        f"  * [bold cyan]{report_file.name}[/bold cyan] -> Core Engineering Calculation Sheet (Industry Audit)\n"
-        f"  * [bold cyan]{assignment_file.name}[/bold cyan] -> Academic Assignment Dossier (HTML Viewer)\n"
-        f"  * [bold cyan]study_materials/[/bold cyan] -> Consolidated Study Notes & NotebookLM Audio Overview Pack"
+    # Deliverables Panel. Only list files that were actually written: a bare
+    # install has no DOCX converter and no study-material pack, and claiming
+    # them anyway is a false deliverable.
+    deliv_lines = [
+        f"[bold green]Manufactured CAD, Physics & Study Deliverables Generated in '{out_path}':[/bold green]",
+        f"  * [bold cyan]{step_file.name}[/bold cyan] -> ISO-10303 Multi-Body Solid Assembly (10 Named Part Bodies)",
+        f"  * [bold cyan]parts/[/bold cyan]      -> Discrete Part Solids ({len(part_files) // 2} parts: .step + .stl each for fabrication)",
+        f"  * [bold cyan]{stl_file.name}[/bold cyan]  -> Watertight Sliced 3D Print Mesh ({len(stl_file.read_bytes()) / 1024:.1f} KB)",
+        f"  * [bold cyan]{scad_file.name}[/bold cyan] -> Parametric OpenSCAD Assembly & Exploded View Script",
+    ]
+    if assignment_docx.exists():
+        deliv_lines.append(
+            f"  * [bold cyan]{assignment_docx.name}[/bold cyan] -> Academic Word Document (.docx) (Course Grading Ready)"
+        )
+    deliv_lines.extend(
+        [
+            f"  * [bold cyan]{report_file.name}[/bold cyan] -> Core Engineering Calculation Sheet (Industry Audit)",
+            f"  * [bold cyan]{assignment_file.name}[/bold cyan] -> Academic Assignment Dossier (HTML Viewer)",
+        ]
     )
+    if study_dir.exists():
+        deliv_lines.append(
+            "  * [bold cyan]study_materials/[/bold cyan] -> Consolidated Study Notes & NotebookLM Audio Overview Pack"
+        )
+    deliv_text = "\n".join(deliv_lines)
     console.print(
         Panel(
             deliv_text,

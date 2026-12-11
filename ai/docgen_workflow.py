@@ -9,9 +9,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, TypedDict
 
-from langgraph.graph import END, StateGraph
-from langgraph.graph.state import CompiledStateGraph
-
 from ai.critic import DesignCritic
 from core.models import EngineeringModel, SolverResult
 from reporting.diagrams import generate_all_diagrams
@@ -411,7 +408,11 @@ def renderer_node(state: DocGenState) -> DocGenState:
         state["errors"].append("docxtpl not installed. Install with: pip install docxtpl")
         return state
 
-    template_path = Path("templates/engineering_report.docx")
+    # Resolve the template next to the package, not relative to the cwd: an
+    # installed wheel has no checkout-root ``templates/`` directory.
+    template_path = (
+        Path(__file__).resolve().parents[1] / "reporting" / "templates" / "engineering_report.docx"
+    )
     if not template_path.exists():
         state["errors"].append(f"Template not found at {template_path}")
         return state
@@ -475,8 +476,21 @@ def qa_validator_node(state: DocGenState) -> DocGenState:
 # Build Workflow Graph
 # =============================================================================
 
-def build_docgen_workflow() -> CompiledStateGraph[DocGenState, None, DocGenState, DocGenState]:
-    """Build and return the LangGraph workflow for document generation."""
+def build_docgen_workflow() -> Any:
+    """Build and return the LangGraph workflow for document generation.
+
+    LangGraph is an optional dependency (the ``docgen`` extra), so it is
+    imported here rather than at module level: importing the CLI must not
+    require it.
+    """
+    try:
+        from langgraph.graph import END, StateGraph
+    except ImportError as exc:
+        raise ImportError(
+            "DOCX report generation needs the optional 'docgen' extra: "
+            "pip install 'computational-machine-design[docgen]'"
+        ) from exc
+
     workflow = StateGraph(DocGenState)
 
     # Add nodes
@@ -514,7 +528,10 @@ def generate_docx_report(model: EngineeringModel, result: SolverResult) -> tuple
     Returns:
         (output_path, errors) - output_path is None if generation failed
     """
-    workflow = build_docgen_workflow()
+    try:
+        workflow = build_docgen_workflow()
+    except ImportError as exc:
+        return None, [str(exc)]
 
     initial_state: DocGenState = {
         "model": model,

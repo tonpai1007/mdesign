@@ -1,22 +1,35 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "computational-machine-design"
-version = "0.2.0"
+version = "0.3.0"
 description = "AI-driven mechanical design CLI: CAD, structural analysis and drawing generation"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
-urls = { Homepage = "https://github.com/tonpai1007/computational-machine-design" }
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+    "mechanical-engineering",
+    "machine-design",
+    "cad",
+    "fea",
+    "stress-analysis",
+    "fatigue",
+    "openscad",
+    "step",
+    "engineering",
+    "cli",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Engineering",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: Microsoft :: Windows",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3.11",
     "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
     "Topic :: CAD",
 ]
 dependencies = [
@@ -26,6 +39,11 @@ dependencies = [
     "scipy>=1.12.0,<2",
     "pydantic>=2.7.0,<3",
 ]
+
+[project.urls]
+Homepage = "https://github.com/tonpai1007/computational-machine-design"
+Repository = "https://github.com/tonpai1007/computational-machine-design"
+Issues = "https://github.com/tonpai1007/computational-machine-design/issues"
 
 [project.optional-dependencies]
 draw = ["matplotlib>=3.8.0,<4"]
@@ -60,7 +78,7 @@ include = [
 exclude = ["tests*", "scratch*", "Project*"]
 
 [tool.setuptools.package-data]
-reporting = ["templates/academic_v2/*.j2", "templates/slide/*.j2"]
+reporting = ["templates/academic_v2/*.j2", "templates/slide/*.j2", "templates/*.docx"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,41 @@
+name: Release
+
+# Publishes the built distributions to PyPI when a GitHub release is published.
+#
+# One-time setup (no API token is stored in this repo):
+#   1. On PyPI, add a trusted publisher for this project:
+#      owner      tonpai1007
+#      repository computational-machine-design
+#      workflow   release.yml
+#      environment pypi
+#   2. Create the "pypi" environment in the repository settings (optional but
+#      recommended, so the job can be gated by an environment rule).
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build distributions
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          twine check dist/*
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
